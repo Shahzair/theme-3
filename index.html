@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Multipurpose Theme</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    header, section, footer {
+      transition: background-color 0.5s, color 0.5s;
+    }
+    header a {
+      transition: color 0.3s;
+    }
+    header a:hover {
+      color: #2563eb;
+    }
+    header button:hover {
+      background-color: #2563eb;
+      color: white;
+    }
+    .shopcards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .filter-btn {
+      cursor: pointer;
+    }
+    .filter-btn:hover {
+      background-color: #3b82f6;
+      color: white;
+    }
+    details[open] summary::after {
+      content: "▲";
+      float: right;
+    }
+    summary::after {
+      content: "▼";
+      float: right;
+    }
+    summary {
+      list-style: none;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    body::-webkit-scrollbar {
+      width: 8px;
+    }
+    body::-webkit-scrollbar-thumb {
+      background-color: rgba(100, 100, 100, 0.5);
+      border-radius: 4px;
+    }
+    body::-webkit-scrollbar-track {
+      background-color: transparent;
+    }
+    .shopcards > div {
+      transition: transform 0.3s ease;
+    }
+    .shopcards > div:hover {
+      transform: translateY(-5px);
+    }
+    .shopcards > div img {
+      transition: transform 0.3s ease;
+    }
+    .shopcards > div img:hover {
+      transform: scale(1.05);
+    }
+    .shopcards > div button {
+      transition: background-color 0.3s ease;
+    }
+    .shopcards > div button:hover {
+      background-color: #2563eb;
+    }
+    .shopcards {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .shopcards img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .shopcards > div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+    }
+    @media (min-width: 768px) {
+      .shopcards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .shopcards {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .latestposts {
+      display: flex;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;  
+      box-sizing: border-box;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+      align-items: stretch;
+      text-align: center;
+      margin-top: 2rem;
+      padding: 0 1rem;
+      } 
+
+
+    .latestposts article img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .latestposts article {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .latestposts {
+        grid-template-columns: levels(3, 1fr);
+        gap: 1.5rem;
+
+      }
+    }
+
+    .latestposts article img:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease;
+    }
+
+    .latestposts article:hover {
+      transform: translateY(-5px);
+      transition: transform 0.3s ease;
+    }
+
+    .latestposts article a {
+      transition: color 0.3s ease;
+    }
+
+    .latestposts article a:hover {
+      color: #2563eb;
+    }
+
+    .latestpostcards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    } 
+    .latestpostcards:hover {
+      transform: translateY(-5px);
+      transition: transform 0.3s ease;
+    }
+    .latestpostcards img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .latestpostcards img:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease;
+    }
+    .latestpostcards button {
+      transition: background-color 0.3s ease;
+    }
+    .latestpostcards button:hover {
+      background-color: #2563eb;
+    }
+    
+    @media (min-width: 768px) {
+      .latestpostcards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+  
+   
+
+
+
+
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-500">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-800/80 backdrop-blur shadow-md">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+      <h1 class="text-2xl font-bold">Shahzair`s</h1>
+      <nav class="hidden md:flex gap-6">
+        <a href="#" class="hover:text-blue-600">Home</a>
+        <a href="#services" class="hover:text-blue-600">Services</a>
+        <a href="#shop" class="hover:text-blue-600">Shop</a>
+        <a href="#blog" class="hover:text-blue-600">Blog</a>
+        <a href="#contact" class="hover:text-blue-600">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+          <i class="ph-moon text-xl"></i>
+        </button>
+        <button class="md:hidden">
+          <i class="ph-list text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Parallax -->
+  <section class="relative bg-gradient-to-r from-blue-600 to-purple-600 text-white py-32 text-center overflow-hidden">
+    <div data-aos="zoom-in" data-aos-duration="1200">
+      <h2 class="text-5xl font-extrabold mb-4">Build Anything, Anywhere</h2>
+      <p class="text-lg max-w-2xl mx-auto mb-6">A multipurpose theme for shops, businesses, blogs, and beyond — modern, fast, and customizable.</p>
+      <button class="bg-white text-blue-600 px-6 py-3 rounded-full font-semibold shadow-lg hover:scale-105 transition">Get Started</button>
+    </div>
+    <div class="absolute -bottom-10 left-1/2 transform -translate-x-1/2 opacity-20 animate-bounce">
+      <i class="ph-arrow-down text-5xl"></i>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="max-w-7xl mx-auto py-20 px-6">
+    <h3 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Our Services</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-6 bg-white dark:bg-gray-800 shadow rounded-xl hover:-translate-y-1 transition" data-aos="fade-right">
+        <i class="ph-storefront text-4xl text-blue-600"></i>
+        <h4 class="mt-4 text-xl font-semibold">Business Websites</h4>
+        <p>Create sleek websites that highlight your services and attract customers.</p>
+      </div>
+      <div class="p-6 bg-white dark:bg-gray-800 shadow rounded-xl hover:-translate-y-1 transition" data-aos="fade-up">
+        <i class="ph-shopping-cart text-4xl text-purple-600"></i>
+        <h4 class="mt-4 text-xl font-semibold">E-commerce Stores</h4>
+        <p>Launch online shops with product grids, carts, and secure checkout.</p>
+      </div>
+      <div class="p-6 bg-white dark:bg-gray-800 shadow rounded-xl hover:-translate-y-1 transition" data-aos="fade-left">
+        <i class="ph-pen-nib text-4xl text-pink-600"></i>
+        <h4 class="mt-4 text-xl font-semibold">Blogs & Portfolios</h4>
+        <p>Share your voice and showcase your work in a stylish, SEO-friendly layout.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Section with Filter -->
+  <section id="shop" class="bg-gray-100 dark:bg-gray-800 py-20 px-6" style="display: subgrid;">
+    <h3 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Featured Products</h3>
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 ">
+      <div class="flex justify-center gap-4 mb-8 md:col-span-3      " data-aos="fade-down">
+        <button class="filter-btn px-4 py-2 rounded bg-blue-600 text-white">All</button>
+        <button class="filter-btn px-4 py-2 rounded bg-gray-200 dark:bg-gray-700">Clothing</button>
+        <button class="filter-btn px-4 py-2 rounded bg-gray-200 dark:bg-gray-700">Electronics</button>
+      </div>
+      <div class="shopcards md:col-span-3">
+        <div class="bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-xl transition" data-aos="flip-left">
+          <img src=https://images.pexels.com/photos/4041181/pexels-photo-4041181.jpeg alt="Product" class="rounded mb-4">
+          <h4 class="font-semibold">Smart Watch</h4>
+          <p class="text-gray-500">$120</p>
+          <button class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Add to Cart</button>
+        </div>
+          <div class="bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-xl transition" data-aos="flip-left">
+          <img src="https://images.pexels.com/photos/4379288/pexels-photo-4379288.jpeg" alt="Product" class="rounded mb-4">
+          <h4 class="font-semibold">Smart Watch</h4>
+          <p class="text-gray-500">$120</p>
+          <button class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Add to Cart</button>
+        </div>
+          <div class="bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-xl transition" data-aos="flip-left">
+          <img src="https://images.pexels.com/photos/51011/pexels-photo-51011.jpeg" alt="Product" class="rounded mb-4">
+          <h4 class="font-semibold">Smart Watch</h4>
+          <p class="text-gray-500">$120</p>
+          <button class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Add to Cart</button>
+        </div>
+        <div class="bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-xl transition" data-aos="flip-left">
+          <img src="https://images.pexels.com/photos/2861929/pexels-photo-2861929.jpeg" alt="Product" class="rounded mb-4">
+          <h4 class="font-semibold">Smart Watch</h4>
+          <p class="text-gray-500">$120</p>
+          <button class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Add to Cart</button>
+        </div>
+        <div class="bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-xl transition" data-aos="flip-left">
+          <img src="https://images.pexels.com/photos/4379288/pexels-photo-4379288.jpeg" alt="Product" class="rounded mb-4">
+          <h4 class="font-semibold">Smart Watch</h4>
+          <p class="text-gray-500">$120</p>
+          <button class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Add to Cart</button>
+        </div>
+        <div class="bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-xl transition" data-aos="flip-left">
+          <img src="https://images.pexels.com/photos/14691508/pexels-photo-14691508.jpeg" alt="Product" class="rounded mb-4">
+          <h4 class="font-semibold">Smart Watch</h4>
+          <p class="text-gray-500">$120</p>
+          <button class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Add to Cart</button>
+        </div>
+        <div class="bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-xl transition" data-aos="flip-left">
+          <img src=https://images.pexels.com/photos/4041181/pexels-photo-4041181.jpeg alt="Product" class="rounded mb-4">
+          <h4 class="font-semibold">Smart Watch</h4>
+          <p class="text-gray-500">$120</p>
+          <button class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Add to Cart</button>
+        </div>
+           <div class="bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-xl transition" data-aos="flip-left">
+          <img src=https://images.pexels.com/photos/5237704/pexels-photo-5237704.jpeg alt="Product" class="rounded mb-4">
+          <h4 class="font-semibold">Smart Watch</h4>
+          <p class="text-gray-500">$120</p>
+          <button class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Add to Cart</button>
+        </div>
+          <div class="bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-xl transition" data-aos="flip-left">
+          <img src="https://images.pexels.com/photos/51011/pexels-photo-51011.jpeg" alt="Product" class="rounded mb-4">
+          <h4 class="font-semibold">Smart Watch</h4>
+          <p class="text-gray-500">$120</p>
+          <button class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Add to Cart</button>
+        </div>
+     </div>
+    </div>
+  </section>
+
+  <!-- Blog Section -->
+  <section id="blog" class="latestpostssection">
+    <h3 class="text-3xl font-bold text-center mb-12 latestposts" data-aos="fade-up">Latest Posts</h3>
+    <div class="latestpostcards">
+      <article class="bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-xl transition" data-aos="flip-left">
+        <img src="https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg" alt="Product" class="rounded mb-4">
+        <h4 class="font-semibold">How to Build Modern Websites</h4>
+        <p class="text-gray-500">Tips on creating fast, responsive, and user-friendly sites.</p>
+        <button class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Read More →</button>
+      </article>
+      <article class="bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-xl transition" data-aos="flip-left">
+        <img src="https://images.pexels.com/photos/4623516/pexels-photo-4623516.jpeg" alt="Product" class="rounded mb-4">
+        <h4 class="font-semibold">E-commerce Trends in 2024</h4>
+        <p class="text-gray-500">Stay ahead with the latest in online shopping and digital sales.</p>
+        <button class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Read More →</button>
+      </article>
+      <article class="bg-white dark:bg-gray-900 rounded-lg shadow p-4 hover:shadow-xl transition" data-aos="flip-left">
+        <img src="https://images.pexels.com/photos/4087470/pexels-photo-4087470.jpeg" alt="Product" class="rounded mb-4">
+        <h4 class="font-semibold">SEO Best Practices for 2024</h4>
+        <p class="text-gray-500">Optimize your content and improve your search rankings effectively.</p>
+        <button class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Read More →</button>
+      </article>  
+
+
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-20 px-6">
+    <h3 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">What Clients Say</h3>
+    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+      <div class="bg-white/10 p-6 rounded-xl shadow" data-aos="fade-right">
+        <p>“This theme saved us time and money. Our shop looks professional and modern.”</p>
+        <h4 class="mt-4 font-semibold">Sarah Johnson</h4>
+      </div>
+      <div class="bg-white/10 p-6 rounded-xl shadow" data-aos="fade-left">
+        <p>“I launched my blog in minutes. Easy to use and highly customizable!”</p>
+        <h4 class="mt-4 font-semibold">Mark Lee</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="max-w-7xl mx-auto py-20 px-6">
+    <h3 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Flexible Pricing</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-6 bg-white dark:bg-gray-800 shadow rounded-xl" data-aos="zoom-in" data-aos-delay="100">
+        <h4 class="font-semibold text-xl">Basic</h4>
+        <p class="text-3xl font-bold my-4">$50/month</p>
+        <ul class="mb-6 text-gray-600 dark:text-gray-300">
+          <li>✔ 1 Website</li>
+          <li>✔ Basic Support</li>
+        </ul>
+        <button class="w-full bg-blue-600 text-white py-2 rounded">Get Started</button>
+      </div>
+      <div class="p-6 bg-white dark:bg-gray-800 shadow rounded-xl border-2 border-blue-600" data-aos="zoom-in" data-aos-delay="200">
+        <h4 class="font-semibold text-xl">Pro</h4>
+        <p class="text-3xl font-bold my-4">$100/month</p>
+        <ul class="mb-6 text-gray-600 dark:text-gray-300">
+          <li>✔ 5 Websites</li>
+          <li>✔ Priority Support</li>
+          <li>✔ Custom Features</li>
+        </ul>
+        <button class="w-full bg-blue-600 text-white py-2 rounded">Get Started</button>
+      </div>
+      <div class="p-6 bg-white dark:bg-gray-800 shadow rounded-xl" data-aos="zoom-in" data-aos-delay="300">
+        <h4 class="font-semibold text-xl">Enterprise</h4>
+        <p class="text-3xl font-bold my-4">$150/month</p>
+        <ul class="mb-6 text-gray-600 dark:text-gray-300">
+          <li>✔ Unlimited Websites</li>
+          <li>✔ 24/7 Support</li>
+          <li>✔ Advanced Features</li>
+        </ul>
+        <button class="w-full bg-blue-600 text-white py-2 rounded">Get Started</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="bg-gray-100 dark:bg-gray-800 py-20 px-6">
+    <h3 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">FAQs</h3>
+    <div class="max-w-4xl mx-auto">
+      <details class="bg-white dark:bg-gray-900 shadow rounded p-4 mb-4" data-aos="fade-right">
+        <summary class="cursor-pointer font-semibold">Can I use this theme for commercial projects?</summary>
+        <p class="mt-2 text-gray-600 dark:text-gray-300">Yes, this theme is designed for both personal and commercial use.</p>
+      </details>
+      <details class="bg-white dark:bg-gray-900 shadow rounded p-4 mb-4" data-aos="fade-left">
+        <summary class="cursor-pointer font-semibold">Is it SEO optimized?</summary>
+        <p class="mt-2 text-gray-600 dark:text-gray-300">Absolutely! The structure is clean and SEO-friendly.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="max-w-7xl mx-auto py-20 px-6">
+    <h3 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Get In Touch</h3>
+    <form class="max-w-2xl mx-auto grid gap-6" data-aos="zoom-in">
+      <input type="text" placeholder="Your Name" class="p-3 rounded bg-gray-100 dark:bg-gray-800" required>
+      <input type="email" placeholder="Your Email" class="p-3 rounded bg-gray-100 dark:bg-gray-800" required>
+      <textarea rows="5" placeholder="Your Message" class="p-3 rounded bg-gray-100 dark:bg-gray-800" required></textarea>
+      <button class="bg-blue-600 text-white py-3 rounded">Send Message</button>
+    </form>
+  </section>
+
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 py-8 text-center">
+    <p>© 2025 MultiTheme. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+    AOS.init();
+
+  </script>
+  
+
+</body>
+</html>
